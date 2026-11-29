@@ -1,0 +1,7 @@
+#!/bin/bash
+# Вкл/выкл zapret (обход блокировок Discord/YouTube без VPN). Трафик через v2rayN он не трогает.
+if systemctl is-active -q zapret-discord; then
+  sudo systemctl stop zapret-discord && notify-send -i network-vpn "Zapret выключен"
+else
+  sudo systemctl start zapret-discord && notify-send -i network-vpn "Zapret включён" "Обход блокировок Discord/YouTube работает"
+fi

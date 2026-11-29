@@ -1,0 +1,28 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "cssPriority": "user",
+  "control-center-margin-top": 8,
+  "control-center-margin-right": 8,
+  "control-center-margin-bottom": 8,
+  "control-center-width": 380,
+  "notification-window-width": 380,
+  "notification-icon-size": 48,
+  "timeout": 6,
+  "timeout-low": 3,
+  "timeout-critical": 0,
+  "fit-to-screen": true,
+  "hide-on-clear": true,
+  "hide-on-action": true,
+  "image-visibility": "when-available",
+  "transition-time": 150,
+  "widgets": ["title", "dnd", "volume", "notifications"],
+  "widget-config": {
+    "title": { "text": "Уведомления", "clear-all-button": true, "button-text": "Очистить" },
+    "dnd": { "text": "Не беспокоить" },
+    "volume": { "label": "󰕾", "show-per-app": false }
+  }
+}

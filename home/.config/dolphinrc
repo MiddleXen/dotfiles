@@ -1,0 +1,33 @@
+[CompactMode]
+IconSize=22
+
+[General]
+EditableUrl=true
+GlobalViewProps=true
+OpenExternallyCalledFolderInNewTab=true
+RememberOpenedTabs=false
+ShowFullPath=true
+ShowFullPathInTitlebar=true
+ShowToolTips=false
+Version=202
+
+[IconsMode]
+IconSize=64
+MaximumTextLines=2
+PreviewSize=64
+
+[KFileDialog Settings]
+Places Icons Auto-resize=false
+Places Icons Static Size=22
+
+[MainWindow]
+MenuBar=Disabled
+
+[PreviewSettings]
+Plugins=appimagethumbnail,audiothumbnail,comicbookthumbnail,djvuthumbnail,dvdthumbnail,exrthumbnail,directorythumbnail,fontthumbnail,imagethumbnail,jpegthumbnail,krapostertags,windowsexethumbnail,windowsimagethumbnail,mobithumbnail,opendocumentthumbnail,pdfthumbnail,svgthumbnail,textthumbnail,videothumbnail
+
+[Search]
+What=Everywhere
+
+[UiSettings]
+ColorScheme=Black

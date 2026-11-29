@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Zapret вкл/выкл
+Comment=Обход блокировок Discord и YouTube без VPN
+Exec=@HOME@/.local/bin/zapret-toggle
+Icon=network-vpn
+Terminal=false
+Categories=Network;

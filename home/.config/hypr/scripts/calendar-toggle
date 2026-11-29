@@ -1,0 +1,9 @@
+#!/bin/bash
+# Клик по часам: показать/спрятать календарь (он живёт в фоне, поэтому открывается мгновенно)
+start() { GSK_RENDERER=cairo LD_PRELOAD=/usr/lib/libgtk4-layer-shell.so setsid python3 ~/.config/hypr/scripts/popup-calendar.py "$@" >/dev/null 2>&1 & }
+pid=$(pgrep -f '^python3 .*popup-calendar\.py' | head -1)
+if [[ $1 == --daemon ]]; then
+  [[ -n $pid ]] || start
+  exit 0
+fi
+if [[ -n $pid ]]; then kill -USR1 "$pid"; else start --show; fi

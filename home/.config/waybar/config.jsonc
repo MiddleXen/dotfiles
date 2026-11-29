@@ -1,0 +1,166 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "spacing": 0,
+  "reload_style_on_change": true,
+  "modules-left": [
+    "custom/arch",
+    "hyprland/workspaces",
+    "custom/media"
+  ],
+  "modules-center": [
+    "clock",
+    "cpu",
+    "memory"
+  ],
+  "modules-right": [
+    "group/tray-drawer",
+    "custom/record",
+    "custom/update",
+    "idle_inhibitor",
+    "custom/notification",
+    "hyprland/language",
+    "pulseaudio",
+    "custom/power"
+  ],
+  "custom/arch": {
+    "format": "󰣇",
+    "on-click": "rofi -show drun",
+    "on-click-right": "kitty",
+    "tooltip": false
+  },
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+    "persistent-workspaces": {
+      "*": 5
+    },
+    "tooltip": false
+  },
+  "custom/media": {
+    "exec": "~/.config/hypr/scripts/media-status",
+    "return-type": "json",
+    "format": "{}",
+    "on-click": "~/.config/hypr/scripts/media-status play-pause",
+    "on-click-right": "~/.config/hypr/scripts/media-status next",
+    "on-click-middle": "~/.config/hypr/scripts/media-status previous",
+    "escape": false,
+    "tooltip": false
+  },
+  "clock": {
+    "format": "{:L%A, %d %B   %H:%M}",
+    "locale": "ru_RU.UTF-8",
+    "on-click": "~/.config/hypr/scripts/calendar-toggle",
+    "tooltip": false
+  },
+  "cpu": {
+    "interval": 3,
+    "format": " {usage}%",
+    "on-click": "kitty -e btop",
+    "tooltip": false
+  },
+  "memory": {
+    "interval": 5,
+    "format": " {used:0.1f}G",
+    "on-click": "kitty -e btop",
+    "tooltip": false
+  },
+  "group/tray-drawer": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 250,
+      "children-class": "tray-hidden",
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "custom/tray-arrow",
+      "tray"
+    ],
+    "tooltip": false
+  },
+  "custom/tray-arrow": {
+    "format": "󰅁",
+    "tooltip": false
+  },
+  "tray": {
+    "icon-size": 15,
+    "spacing": 10,
+    "tooltip": false
+  },
+  "custom/record": {
+    "exec": "~/.config/hypr/scripts/record-status",
+    "return-type": "json",
+    "interval": 1,
+    "signal": 9,
+    "format": "{}",
+    "on-click": "~/.config/hypr/scripts/screenrecord region",
+    "on-click-right": "~/.config/hypr/scripts/screenrecord screen",
+    "tooltip": false
+  },
+  "custom/update": {
+    "exec": "~/.config/hypr/scripts/update-count",
+    "return-type": "json",
+    "interval": 1800,
+    "format": "{}",
+    "on-click": "kitty --class sys-update -e ~/.config/hypr/scripts/sys-update; pkill -RTMIN+8 waybar",
+    "signal": 8,
+    "tooltip": false
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶",
+      "deactivated": "󰾪"
+    },
+    "tooltip": false
+  },
+  "custom/notification": {
+    "exec": "swaync-client -swb",
+    "return-type": "json",
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󱅫",
+      "none": "󰂚",
+      "dnd-notification": "󰂛",
+      "dnd-none": "󰂛",
+      "inhibited-notification": "󱅫",
+      "inhibited-none": "󰂚",
+      "dnd-inhibited-notification": "󰂛",
+      "dnd-inhibited-none": "󰂛"
+    },
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true,
+    "tooltip": false
+  },
+  "hyprland/language": {
+    "format": "{}",
+    "format-en": "EN",
+    "format-ru": "RU",
+    "on-click": "hyprctl switchxkblayout all next",
+    "tooltip": false
+  },
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-muted": "󰝟  mute",
+    "format-icons": {
+      "default": [
+        "󰕿",
+        "󰖀",
+        "󰕾"
+      ],
+      "headphone": "󰋋"
+    },
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "swayosd-client --output-volume mute-toggle",
+    "tooltip": false
+  },
+  "custom/power": {
+    "format": "⏻",
+    "on-click": "~/.config/hypr/scripts/powermenu",
+    "tooltip": false
+  }
+}

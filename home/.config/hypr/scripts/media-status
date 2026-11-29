@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+# Плеер для waybar: показывает текущий трек, Яндекс Музыка в приоритете.
+#   media-status              — режим для waybar (JSON-строки по событиям)
+#   media-status play-pause   — управление тем плеером, что сейчас на панели
+#   media-status next|previous
+import json
+import os
+import sys
+
+import gi
+
+gi.require_version("Playerctl", "2.0")
+from gi.repository import GLib, Playerctl  # noqa: E402
+
+STATE = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "waybar-media-player")
+PRIORITY_APPS = {"yandexmusic"}  # процессы, которые важнее браузера
+MAX_LEN = 45
+
+
+def proc_name(instance):
+    # chromium.instance270371 -> имя процесса 270371
+    tail = instance.rsplit("instance", 1)[-1]
+    if tail.isdigit():
+        try:
+            with open(f"/proc/{tail}/comm") as f:
+                return f.read().strip()
+        except OSError:
+            pass
+    return instance.split(".")[0]
+
+
+def control(cmd):
+    try:
+        with open(STATE) as f:
+            inst = f.read().strip()
+    except OSError:
+        inst = ""
+    for name in Playerctl.list_players():
+        if name.instance == inst:
+            p = Playerctl.Player.new_from_name(name)
+            {"play-pause": p.play_pause, "next": p.next, "previous": p.previous}[cmd]()
+            return
+
+
+if len(sys.argv) > 1:
+    control(sys.argv[1])
+    sys.exit(0)
+
+manager = Playerctl.PlayerManager()
+
+
+def pick():
+    best, best_score = None, -1
+    for p in manager.props.players:
+        try:
+            status = p.props.playback_status
+        except GLib.Error:
+            continue
+        prio = proc_name(p.props.player_instance) in PRIORITY_APPS
+        if status == Playerctl.PlaybackStatus.PLAYING:
+            score = 3 if prio else 2
+        elif status == Playerctl.PlaybackStatus.PAUSED and prio:
+            score = 1
+        else:
+            continue
+        if score > best_score:
+            best, best_score = p, score
+    return best
+
+
+last = None
+
+
+def render(*_):
+    global last
+    p = pick()
+    if p is None:
+        out = {"text": "", "class": "stopped"}
+        inst = ""
+    else:
+        artist = p.get_artist() or ""
+        title = p.get_title() or ""
+        text = " — ".join(x for x in (artist, title) if x) or "…"
+        if len(text) > MAX_LEN:
+            text = text[: MAX_LEN - 1] + "…"
+        playing = p.props.playback_status == Playerctl.PlaybackStatus.PLAYING
+        icon = "\U000f0388" if playing else "\U000f03e4"  # 󰎈 / 󰏤
+        out = {
+            "text": f"{icon}  {text}".replace("&", "&amp;").replace("<", "&lt;"),
+            "class": "playing" if playing else "paused",
+        }
+        inst = p.props.player_instance
+    line = json.dumps(out, ensure_ascii=False)
+    if line != last:
+        last = line
+        with open(STATE, "w") as f:
+            f.write(inst)
+        print(line, flush=True)
+    return False
+
+
+def add(name):
+    p = Playerctl.Player.new_from_name(name)
+    for sig in ("playback-status", "metadata"):
+        p.connect(sig, render)
+    manager.manage_player(p)
+
+
+manager.connect("name-appeared", lambda _m, name: (add(name), render()))
+manager.connect("player-vanished", render)
+for n in manager.props.player_names:
+    add(n)
+
+render()
+GLib.MainLoop().run()

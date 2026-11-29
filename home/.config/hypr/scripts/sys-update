@@ -1,0 +1,18 @@
+#!/bin/bash
+# Обновление всей системы по кнопке на панели (включая v2rayN и AUR).
+# Перед обновлением snap-pac сам делает снимок системы (snapper).
+echo -e "\e[1;34m==> Обновление системы\e[0m"
+yay -Syu
+echo -e "\n\e[1;34m==> Очистка ненужных зависимостей\e[0m"
+orphans=$(pacman -Qdtq)
+if [[ -n $orphans ]]; then
+  echo "$orphans"
+  sudo pacman -Rns $orphans
+else
+  echo "Нет"
+fi
+if [[ -d /usr/lib/modules/$(uname -r) ]]; then :; else
+  echo -e "\n\e[1;33mОбновилось ядро — перезагрузись, когда будет удобно.\e[0m"
+fi
+echo -e "\n\e[1;32mГотово.\e[0m Нажми Enter, чтобы закрыть."
+read -r

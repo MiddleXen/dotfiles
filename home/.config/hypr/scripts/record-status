@@ -1,0 +1,9 @@
+#!/bin/bash
+# Статус записи для кнопки на waybar
+pid=$(pgrep -f "^gpu-screen-recorder" | head -1)
+if [[ -n $pid ]]; then
+  secs=$(( $(date +%s) - $(stat -c %Y /proc/$pid) ))
+  printf '{"text":"\U000f044a %02d:%02d","class":"recording"}\n' $((secs/60)) $((secs%60))
+else
+  printf '{"text":"\U000f044a","class":"idle"}\n'
+fi

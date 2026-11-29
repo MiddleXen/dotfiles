@@ -1,0 +1,6 @@
+antigravity
+ayugram-desktop-bin
+sddm-astronaut-theme
+v2rayn-bin
+vesktop-bin
+visual-studio-code-bin

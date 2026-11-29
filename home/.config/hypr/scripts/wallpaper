@@ -1,0 +1,17 @@
+#!/bin/bash
+# wallpaper [файл]  — без аргумента: выбор из ~/Pictures/Wallpapers через rofi
+dir=~/Pictures/Wallpapers
+state=~/.cache/current-wallpaper
+if [[ $1 == --restore ]]; then
+  until awww query >/dev/null 2>&1; do sleep 0.2; done
+  [[ -f $state ]] && awww img "$(cat "$state")" --transition-type none
+  exit 0
+fi
+if [[ -n $1 ]]; then pick=$1; else
+  name=$(find "$dir" -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) -printf '%P\n' | sort |
+    rofi -dmenu -i -p "Обои") || exit 0
+  pick="$dir/$name"
+fi
+[[ -f $pick ]] || exit 1
+awww img "$pick" --transition-type grow --transition-pos 0.5,0.5 --transition-duration 1 --transition-fps 100
+echo "$pick" > "$state"

@@ -1,0 +1,8 @@
+#!/bin/bash
+# Ночной режим вкл/выкл (Super+N)
+if pgrep -x hyprsunset >/dev/null; then
+  pkill -x hyprsunset; notify-send -i weather-clear "Ночной режим выключен"
+else
+  hyprsunset -t 4500 >/dev/null 2>&1 & disown
+  notify-send -i weather-clear-night "Ночной режим включён"
+fi

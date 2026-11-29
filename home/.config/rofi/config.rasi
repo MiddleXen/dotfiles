@@ -1,0 +1,68 @@
+configuration {
+  modi: "drun,run,window,emoji";
+  show-icons: true;
+  icon-theme: "Papirus-Dark";
+  drun-display-format: "{name}";
+  display-drun: "󰀻  Приложения";
+  display-run: "  Команда";
+  display-window: "  Окна";
+  display-emoji: "󰞅  Эмодзи";
+  matching: "fuzzy";
+  sort: true;
+  sorting-method: "fzf";
+  terminal: "kitty";
+  kb-cancel: "Escape,Super+space";
+  kb-move-front: "Control+Home";
+  kb-secondary-paste: "Insert";
+  kb-clear-line: "Control+a,Control+Cyrillic_ef,Control+w";
+  kb-primary-paste: "Control+v,Control+Cyrillic_em,Shift+Insert";
+  kb-secondary-copy: "Control+c,Control+Cyrillic_es";
+  kb-remove-word-back: "Control+BackSpace,Control+Alt+h";
+}
+
+* {
+  bg:      #000000;
+  bg-alt:  #0f0f0f;
+  sel:     #89b4fa;
+  fg:      #cdd6f4;
+  fg-dim:  #5c5f72;
+  border:  #2a2a2a;
+  font: "JetBrainsMono Nerd Font 11";
+  background-color: transparent;
+  text-color: @fg;
+}
+
+window {
+  width: 560px;
+  background-color: @bg;
+  border: 2px;
+  border-color: @border;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+mainbox { spacing: 10px; children: [ inputbar, listview ]; border: 0; }
+
+inputbar {
+  background-color: @bg-alt;
+  border-radius: 8px;
+  padding: 9px 12px;
+  spacing: 10px;
+  children: [ prompt, entry ];
+}
+prompt { text-color: @sel; }
+entry { placeholder: "Поиск…"; placeholder-color: @fg-dim; cursor: text; text-color: @fg; }
+
+listview { lines: 8; columns: 1; spacing: 3px; scrollbar: false; fixed-height: false; border: 0; }
+
+element { padding: 7px 10px; border-radius: 8px; spacing: 10px; }
+element normal.normal, element alternate.normal,
+element normal.active, element alternate.active { background-color: transparent; text-color: @fg; }
+element normal.urgent, element alternate.urgent { background-color: transparent; text-color: #f38ba8; }
+element selected.active, element selected.urgent { background-color: @sel; text-color: #0b0b0b; }
+element selected.normal { background-color: @sel; text-color: #0b0b0b; }
+element-icon { size: 22px; background-color: inherit; }
+element-text { background-color: inherit; text-color: inherit; vertical-align: 0.5; }
+
+message { background-color: @bg-alt; border-radius: 8px; padding: 8px; }
+textbox { text-color: @fg; }

@@ -1,0 +1,11 @@
+#!/bin/bash
+# Меню выключения на rofi
+choice=$(printf '󰌾  Заблокировать\n󰍃  Выйти из сеанса\n󰒲  Сон\n󰜉  Перезагрузка\n󰐥  Выключение' |
+  rofi -dmenu -i -p "Питание" -theme-str 'window {width: 300px;} listview {lines: 5;}')
+case "$choice" in
+  *Заблокировать) loginctl lock-session ;;
+  *Выйти*)        command -v uwsm &>/dev/null && uwsm stop || hyprctl dispatch 'hl.dsp.exit()' ;;
+  *Сон)           systemctl suspend ;;
+  *Перезагрузка)  systemctl reboot ;;
+  *Выключение)    systemctl poweroff ;;
+esac

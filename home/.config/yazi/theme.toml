@@ -1,0 +1,69 @@
+# Тёмное оформление yazi в тон рабочему столу (чёрный фон, голубой акцент).
+# Остальное берётся из встроенной темы.
+[mgr]
+cwd            = { fg = "#89b4fa", bold = true }
+find_keyword   = { fg = "#f9e2af", bold = true, italic = true, underline = true }
+find_position  = { fg = "#f5c2e7", bg = "reset", bold = true, italic = true }
+marker_copied   = { fg = "#a6e3a1", bg = "#a6e3a1" }
+marker_cut      = { fg = "#f38ba8", bg = "#f38ba8" }
+marker_marked   = { fg = "#94e2d5", bg = "#94e2d5" }
+marker_selected = { fg = "#89b4fa", bg = "#89b4fa" }
+count_copied   = { fg = "#000000", bg = "#a6e3a1" }
+count_cut      = { fg = "#000000", bg = "#f38ba8" }
+count_selected = { fg = "#000000", bg = "#89b4fa" }
+border_style   = { fg = "#2a2a2a" }
+
+[indicator]
+parent  = { fg = "#cdd6f4", bg = "#1a1a1a" }
+current = { fg = "#000000", bg = "#89b4fa" }
+preview = { fg = "#cdd6f4", bg = "#1a1a1a" }
+
+[tabs]
+active   = { fg = "#000000", bg = "#89b4fa", bold = true }
+inactive = { fg = "#a6adc8", bg = "#1a1a1a" }
+
+[mode]
+normal_main = { fg = "#000000", bg = "#89b4fa", bold = true }
+normal_alt  = { fg = "#89b4fa", bg = "#1a1a1a" }
+select_main = { fg = "#000000", bg = "#cba6f7", bold = true }
+select_alt  = { fg = "#cba6f7", bg = "#1a1a1a" }
+unset_main  = { fg = "#000000", bg = "#f38ba8", bold = true }
+unset_alt   = { fg = "#f38ba8", bg = "#1a1a1a" }
+
+[status]
+perm_sep   = { fg = "#45475a" }
+perm_type  = { fg = "#89b4fa" }
+perm_read  = { fg = "#f9e2af" }
+perm_write = { fg = "#f38ba8" }
+perm_exec  = { fg = "#a6e3a1" }
+progress_label  = { fg = "#cdd6f4", bold = true }
+progress_normal = { fg = "#89b4fa", bg = "#1a1a1a" }
+progress_error  = { fg = "#f38ba8", bg = "#1a1a1a" }
+
+[which]
+border = { fg = "#2a2a2a" }
+cand   = { fg = "#89b4fa" }
+rest   = { fg = "#6c7086" }
+desc   = { fg = "#cba6f7" }
+
+[input]
+border   = { fg = "#89b4fa" }
+selected = { reversed = true }
+
+[confirm]
+border = { fg = "#89b4fa" }
+
+[pick]
+border   = { fg = "#89b4fa" }
+active   = { fg = "#cba6f7", bold = true }
+
+[tasks]
+border = { fg = "#2a2a2a" }
+title  = {}
+hovered = { fg = "#cba6f7", underline = true }
+
+[help]
+on      = { fg = "#89b4fa" }
+run     = { fg = "#cba6f7" }
+hovered = { reversed = true, bold = true }
+footer  = { fg = "#000000", bg = "#89b4fa" }

@@ -1,0 +1,14 @@
+#!/bin/bash
+# История буфера обмена (Super+V).  Enter — вставить в буфер, Alt+Delete — удалить запись, Alt+Shift+Delete — очистить всё.
+while true; do
+  sel=$(cliphist list | rofi -dmenu -i -p "Буфер" -display-columns 2 \
+        -kb-custom-1 "Alt+Delete" -kb-custom-2 "Alt+Shift+Delete" \
+        -mesg "Enter — выбрать · Alt+Del — удалить · Alt+Shift+Del — очистить всё")
+  rc=$?
+  case $rc in
+    0)  [[ -n $sel ]] && printf '%s' "$sel" | cliphist decode | wl-copy; exit 0 ;;
+    10) [[ -n $sel ]] && printf '%s' "$sel" | cliphist delete ;;   # удалить и показать список снова
+    11) cliphist wipe; notify-send -i edit-clear "Буфер обмена очищен"; exit 0 ;;
+    *)  exit 0 ;;
+  esac
+done

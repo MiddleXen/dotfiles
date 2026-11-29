@@ -1,0 +1,10 @@
+#!/bin/bash
+# Счётчик обновлений для waybar (репозитории + AUR)
+repo=$(checkupdates 2>/dev/null | wc -l)
+aur=$(yay -Qua 2>/dev/null | wc -l)
+n=$((repo + aur))
+if (( n > 0 )); then
+  printf '{"text":"󰚰 %d","class":"pending"}\n' "$n" "$n" "$repo" "$aur"
+else
+  printf '{"text":"󰄬","class":"ok"}\n'
+fi

@@ -1,0 +1,6 @@
+#!/bin/bash
+# Вызывается smartd при проблеме с диском: показываем уведомление на рабочем столе пользователя
+uid=1000; user=$(id -nu $uid)
+sudo -u "$user" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
+  notify-send -u critical -i drive-harddisk "Проблема с диском ${SMARTD_DEVICE}" "${SMARTD_MESSAGE:-smartd сообщил о проблеме}"
+logger -t smartd-notify "$SMARTD_DEVICE: $SMARTD_MESSAGE"

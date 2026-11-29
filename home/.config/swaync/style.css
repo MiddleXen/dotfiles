@@ -1,0 +1,61 @@
+/* Берём стандартный стиль swaync и перекрашиваем в чёрный */
+@import url("file:///etc/xdg/swaync/style.css");
+
+:root {
+  --cc-bg: #000000;
+  --noti-border-color: #2a2a2a;
+  --noti-bg: 15, 15, 15;
+  --noti-bg-alpha: 1;
+  --noti-bg-darker: #0a0a0a;
+  --noti-bg-hover: #1a1a1a;
+  --noti-bg-focus: #1a1a1a;
+  --noti-close-bg: #1f1f1f;
+  --noti-close-bg-hover: #89b4fa;
+  --text-color: #cdd6f4;
+  --text-color-disabled: #5c5f72;
+  --bg-selected: #89b4fa;
+  --border-radius: 12px;
+  --notification-icon-size: 48px;
+  --font-size-body: 13px;
+  --font-size-summary: 14px;
+}
+
+* { font-family: "JetBrainsMono Nerd Font"; }
+
+.control-center {
+  border: 2px solid #2a2a2a;
+  box-shadow: none;
+}
+
+/* Пустой список: маленькая аккуратная подпись вместо огромного значка */
+.control-center .control-center-list-placeholder { opacity: 0.35; }
+.control-center .control-center-list-placeholder image { -gtk-icon-size: 48px; }
+
+.widget-title { margin: 12px 14px 6px; font-size: 15px; font-weight: 700; }
+.widget-title > button {
+  background: #0f0f0f; color: #cdd6f4;
+  border: 1px solid #2a2a2a; border-radius: 8px; padding: 2px 12px;
+  box-shadow: none;
+}
+.widget-title > button:hover { background: #89b4fa; color: #0b0b0b; }
+
+.widget-dnd { margin: 6px 14px; font-size: 13px; }
+.widget-dnd > switch { background: #1a1a1a; border: none; border-radius: 12px; }
+.widget-dnd > switch:checked { background: #89b4fa; }
+.widget-dnd > switch slider { background: #cdd6f4; border-radius: 12px; }
+
+.widget-volume {
+  background: #0f0f0f; border: 1px solid #1f1f1f;
+  border-radius: 12px; margin: 6px 14px; padding: 6px 12px;
+}
+.widget-volume trough { background: #1f1f1f; border-radius: 6px; min-height: 6px; }
+.widget-volume highlight { background: #89b4fa; border-radius: 6px; }
+.widget-volume slider { background: #cdd6f4; box-shadow: none; }
+
+/* Без серой подложки под группой уведомлений */
+.control-center .control-center-list,
+.control-center .notification-group,
+.control-center .notification-row,
+.control-center .notification-background,
+.notification-group .notification-group-headers { background: transparent; box-shadow: none; }
+.notification-row:focus, .notification-row:hover { background: transparent; }

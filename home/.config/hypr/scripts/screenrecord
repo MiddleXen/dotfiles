@@ -1,0 +1,21 @@
+#!/bin/bash
+# Запись экрана на GPU: screenrecord [region|screen]. Повторный вызов — стоп.
+if pgrep -f "^gpu-screen-recorder" >/dev/null; then
+  pkill -SIGINT -f "^gpu-screen-recorder"
+  sleep 0.5; pkill -RTMIN+9 waybar
+  notify-send -i media-record "Запись остановлена" "Сохранено в ~/Videos/Recordings"
+  exit 0
+fi
+dir=~/Videos/Recordings; mkdir -p "$dir"
+file="$dir/$(date +%Y-%m-%d_%H-%M-%S).mp4"
+if [[ ${1:-region} == screen ]]; then
+  target=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')
+else
+  target=$(slurp -d -f "%wx%h+%x+%y") || exit 0
+fi
+notify-send -i media-record "Запись началась" "Нажми кнопку записи на панели или Alt+Print, чтобы остановить"
+# NVENC на GTX 1050 + драйвер 580 не совместим с текущим FFmpeg — тогда пишем процессором (30 к/с)
+gpu-screen-recorder -w "$target" -f 30 -q high -fallback-cpu-encoding yes -a default_output -o "$file" &
+sleep 0.5; pkill -RTMIN+9 waybar
+wait
+pkill -RTMIN+9 waybar
